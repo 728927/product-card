@@ -9,7 +9,7 @@ class Device {
 
   turnOn() {
     this.isTurnedOn = true;
-    console.log(`${brand} ${this.model} включён.`);
+    console.log(`${this.brand} ${this.model} включён.`);
   }
 
   turnOff() {

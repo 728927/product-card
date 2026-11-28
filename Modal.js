@@ -4,8 +4,11 @@ export class Modal {
     this.overlay = document.querySelector('.overlay');
     this.closeButton = this.modal.querySelector('.modal__close');
 
+
+
     // IV. Вызываем метод прослушки закрытия прямо в конструкторе
     this.initCloselisteners();
+
   }
 
   // I. Метод для открытия модального окна
@@ -14,16 +17,21 @@ export class Modal {
     this.modal.classList.add('modal-showed');
   }
 
+
   // II. Метод для закрытия модального окна
   close() {
     this.overlay.classList.remove('overlay--active');
     this.modal.classList.remove('modal-showed');
   }
 
+
+
   // III. Метод для проверки, открыто ли сейчас модальное окно
   isOpen() {
     return this.modal.classList.contains('modal-showed');
   } 
+
+
 
   // IV. Метод, который слушает крестик ( и фон/Escape) и закрывает модалку
   initCloselisteners() {
@@ -32,6 +40,7 @@ export class Modal {
     });
 
   
+
   // Дополнительно: закрытие по клику на затемненный фон
   if (this.overlay) {
     this.overlay.addEventListener('click', (event) => {
@@ -41,6 +50,7 @@ export class Modal {
     });
   }
 
+  
 
   // Дополнительно: закрытие по клавише Escape с использованием метода isOpen()
   document.addEventListener('keydown', (event) => {
