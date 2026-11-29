@@ -1,124 +1,75 @@
-//Покраска первой карточки
-
-const firstProductCard = document.querySelector(".card__item");
-const changeColorFirstCardButton = document.querySelector("#change-color-first-card");
-const blueColorHash = "#0000ff"
-
-changeColorFirstCardButton.addEventListener('click', () => {
-  firstProductCard.style.backgroundColor = blueColorHash
-})
+import './homework-10.js';
+import './homework-12.js';
+import { Modal } from './Modal.js';
+import { Form } from './Form.js';
 
 
-// Открыть Google Вы действительно хотите открыть Google? Работает этот код. 
+// --- 1. Форма подписки в футере (через класс Form) ---
+const subscribeForm = new Form('subscribe-form');
 
-const openGoogleButton = document.querySelector("#open-google");
+subscribeForm.form.addEventListener('submit', (event) => {
+  event.preventDefault();
 
-openGoogleButton.addEventListener("click", openGoogle),() => {
-  window.open("https://google.com")
-    }
-    
-  
-
-
-// Открыть Google 
-
-function openGoogle () {
-  const answer = confirm("Вы действительно хотите открыть Google?");
-
-    if (answer === true) {
-      window.open("https://google.com")
-    } else {
-      return;
-    }
+  if (!subscribeForm.isValid()) {
+    subscribeForm.form.reportValidity();
+    return;
   }
 
-// Покраска всех карточек
+  const values = subscribeForm.getValues();
+  values.email = values.email.trim();
 
-const productCard = document.querySelector(".card-container");
-const changeColorAllCardButton = document.querySelector('#change-color-all-card');
-const greenColorHash = '#00FF00';
-//const blueColorHash = '#0000ff';
-const googleURL = "https://google.com";
-
-changeColorAllCardButton.addEventListener('click', () => {
-     productCards.forEach((card) => card.style.backgroundColor = greenColorHash)
-})
- 
-
-
-// Покраска первой карточки 
-//const firstProductCard = document.querySelector(".catalog__container container");
-//const changeColorFirstCardButton = document.querySelector("#change-color-first-card");
-
-//changeColorFirstCardButton.addEventListener("click", () => { 
-  //firstProductCard.style.backgroundColor = blueColorHash;
-//})
+  console.log(values);
+  subscribeForm.reset();
+});
 
 
 
-// Покраска всех карточек
+// --- 2. Модальное окно и форма регистрации (через классы Modal и Form) ---
+let user = null;
 
-// const productCard = document.querySelector(".card-container");
-//const changeColorAllCardButton = document.querySelector('#change-color-all-card');
-//const greenColorHash = '#00FF00';
-//const blueColorHash = "#0000ff"; 
-//const googleURL = "https://google.com";
-
-//changeColorAllCardButton.addEventListener('click', () => {
-     //productCards.forEach((card) => card.style.backgroundColor = greenColorHash)
-//})
- 
+const registerModal = new Modal('register-modal');
+const registerForm = new Form('register-form');
+const openModalBtn = document.querySelector('.register-open-btn');
 
 
-// Открыть Google 
+openModalBtn.addEventListener('click', () => {
+  registerModal.open();
+});
 
-//function openGoogle () {
-  //const answer = confirm("Вы действительно хотите открыть Google?");
 
-  //if (answer === true) {
-    //window.open("https://google.com")
-  //} else {
-    //return;
-  //}
-//}
+registerForm.form.addEventListener('submit', (event) => {
+  event.preventDefault();
 
-// Открыть Google button
+  const passwordInput = registerForm.form.elements.password;
+  const repeatPasswordInput = registerForm.form.elements.repeatPassword;
 
-//const openGoogleButton = document.querySelector("#open-google");
+  repeatPasswordInput.setCustomValidity('');
 
-//openGoogleButton.addEventListener("click", openGoogle)
+  if (passwordInput.value !== repeatPasswordInput.value) {
+    repeatPasswordInput.setCustomValidity('Пароли не совпадают'); 
+  }
 
-//function openGoogle() {
-  //const answer = confirm("Вы действительно хотите открыть Google?");
+  if (!registerForm.isValid()) {
+    registerForm.form.reportValidity();
+    alert('Регистрация отклонена! Проверьте правильность заполнения всех полей и совпадение паролей');
+    return;
+  }
 
-  //if (answer === true) {
-    //window.open("https://google.com")
-  //} else {
-    //return;
-  //}
-//}
+  const userData = registerForm.getValues();
+  delete userData.repeatPassword;
 
-// Вывод консоль лог
+  userData.createdOn = new Date();
+  user = userData;
 
-// const outputLogButton = document.querySelector("#output-console-log");
+  console.log(user);
 
-// outputLogButton.addEventListener("click", () => outputConsoleLog("ДЗ №6"))
+  registerForm.reset();
+  registerModal.close();
 
-// function outputConsoleLog(message) {
-  // alert(message)
-  // console.log(message)
-// }
+});
 
 
 
-// const mainTitle = "product card"; // camelCase
-// const MAINTITLE = "product card"; // upperCase
-// const main_title = "product card"; // snake_case
 
 
-// const j = document.querySelector(".card-container");
-
-// const productCard = document.querySelector('.card-container');
-
-// const j = document.querySelector(".card-container");
 
