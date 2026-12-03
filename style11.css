@@ -1,3 +1,8 @@
+
+.catalog {
+  padding-bottom: 25px;
+}
+
 .footer {
   padding-top: 85px;
   padding-bottom: 35px;
@@ -125,6 +130,12 @@
   color: #3A3A3A;
   cursor: pointer;
   transition: opacity 0.2s ease;
+}
+
+.subscribe-form:hover,
+.subscribe-form:focus-within {
+  border-color: #f0d90a;
+  box-shadow: 0 0 0 2px rgba(81, 80, 118, 0.2);
 }
 
 .subscribe-form__button:hover {

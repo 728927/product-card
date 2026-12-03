@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework-13 -- Кафе с напитками</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #f4f5f7;
+        color: #2b2b2b;
+        padding: 30px 20px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* Header styles -- Шапка (Заголовок) кафе*/
+      .cafe-header {
+        background: #3a3a3a;
+        color: #ffffff;
+        padding: 25px 30px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+      }
+
+      .cafe-header__title { font-size: 24px; margin-bottom: 10px;}
+      .cafe-header__info { opacity: 0.8; font-size: 15px; }
+
+      /* Menu styles -- Сетка: меню + журнал*/
+      .layout {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 25px;
+        align-items: start;
+      }
+
+      @media (max-width: 800px) {
+        .layout { 
+          grid-template-columns: 1fr;}
+      }
+
+      /*Карточки меню*/
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .drink-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .drink-card__title { font-size: 18px; font-weight: 600; }
+      .drink-card__meta { font-size: 13px; color: #555; line-height: 1.5; }
+      .drink-card__price { font-size: 18px; font-weight: 700; color: #515076; }
+      .drink-card__btn {
+        background: #515076;
+        color: #ffffff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+
+      .drink-card__btn:hover { opacity: 0.85; }
+
+      /* Журнал заказов */
+      .log-panel {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      }
+
+      .log-panel__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .log-panel__clear {
+        background: transparent;
+        border: 1px solid #ccc;
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .log-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 450px;
+        overflow-y: auto;
+      }
+
+      .log-item {
+        background: #f8f9fa;
+        border-left: 4px solid #515076;
+        padding: 10px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .log-item--done { border-left-color: #2e7d32; background: #f1f8f1; }
+
+      .cafe-header {
+      background: #3a3a3a;
+      color: #ffffff;
+      padding: 25px 30px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .cafe-stats {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .cafe-stats__total {
+      font-size: 20px;
+      font-weight: 700;
+      color: #a5d6a7;
+    }
+    .cafe-stats__count {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    </style>
+</head>
+<body>
+  <div class="container">
+    <header class="cafe-header">
+      <div>
+        <h1 class="cafe-header__title" id="cafe-name">Уютный Бариста</h1>
+        <p class="cafe-header__info" id="cafe-info"></p>
+      </div>
+      <div class="cafe-stats">
+        <div class="cafe-stats__total">Выручка: <span id="total-revenue">0</span> ₽</div>
+        <div class="cafe-stats__count">Заказов выполнено: <span id="orders-count">0</span></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section>
+        <div class="menu-grid" id="menu-list"></div>
+      </section>
+
+      <aside class="log-pannel">
+        <div class="log-panel_header">
+          <h2>Журнал заказов</h2>
+          <button class="log-panel__clear" id="clear-logs">Очистить</button>          
+        </div>
+        <ul class="log-list" id="log-list"></ul>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="homework-13.js"></script>
+</body>
+</html>
