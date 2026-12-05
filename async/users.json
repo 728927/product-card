@@ -1,0 +1,65 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Айнагул",
+      "surname": "Каримова",
+      "email": "ainagul.karimova@example.com",
+      "age": 25,
+      "work": "Фронтенд-разработчик",     
+      "city": "Бишкек",
+      "country": "Кыргызстан"      
+    },
+    {   
+      "id": 2, 
+      "name": "Алексей",
+      "surname": "Смирнов",
+      "email": "alex.smirnov@example.com",
+      "age": 31,
+      "work": "Дизайнер интерфейсов",
+      "city": "Москва",
+      "country": "Россия"
+    },
+    {
+      "id": 3, 
+      "name": "Мээрим",
+      "surname": "Токтогулова",
+      "email": "meerim.toktogulova@example.com",
+      "age": 28,
+      "work": "Контент-мейкер",
+      "city": "Алматы",
+      "country": "Казахстан"
+
+    },
+    {
+      "id": 4, 
+      "name": "Вильгельм",
+      "surname": "Конрад",
+      "email": "wilhelm.konrad@example.com",
+      "age": 31,
+      "work": "Иллюстратор",
+      "city": "Эссен",
+      "country": "Германия"
+    },
+    {
+      "id": 5, 
+      "name": "Эрик",
+      "surname": "Йохан",
+      "email": "eric.johan@example.com",
+      "age": 27,
+      "work": "Автомеханик",
+      "city": "Мальмё",
+      "country": "Королевство Швеция"
+    },
+    {
+      "id": 6, 
+      "name": "Хадзимэ",
+      "surname": "Рю",
+      "email": "hajime.ru@example.com",
+      "age": 31,
+      "work": "Архитектор",
+      "city": "Сайтама",
+      "country": "Япония"
+    } 
+  ]  
+}

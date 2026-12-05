@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДЗ-15: Асинхронность и LocalStorage</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #2c3e50;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      font-size: 28px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--primary {
+      background-color: #2e7d32;
+      color: #ffffff;
+    }
+
+    .btn--primary:hover {
+      background-color: #1b5e20;
+    }
+
+    .btn--danger {
+      background-color: #c62828;
+      color: #ffffff;
+    }
+
+    .btn--danger:hover {
+      background-color: #8e0000;
+    }
+
+    .status-message {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 20px auto;
+      padding: 14px 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      display: none;
+    }
+
+    .status-message--show {
+      display: block;
+    }
+
+    .status-message--loading {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .status-message--error {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+
+    .status-message--info {
+      background-color: #fff8e1;
+      color: #ef6c00;
+    }
+
+    .users-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .user-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .user-card__title {
+      font-size: 19px;
+      margin-bottom: 8px;
+      color: #1a252f;
+    }
+
+    .user-card__info {
+      font-size: 14px;
+      color: #546e7a;
+      line-height: 1.5;
+    }
+
+    .user-card__delete-btn {
+      width: 100%;
+      padding: 9px;
+      background-color: #eceff1;
+      color: #37474f;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .user-card__delete-btn:hover {
+      background-color: #c62828;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Пользователи системы</h1>
+
+    <div class="controls">
+      <button class="btn btn--primary" id="get-all-btn" type="button">Получить все карточки</button>
+      <button class="btn btn--danger" id="delete-all-btn" type="button">Удалить все карточки</button>
+    </div>
+
+    <div class="status-message" id="status-message"></div>
+
+    <div class="users-grid" id="users-list"></div>
+  </div>
+
+  <script type="module" src="./async.js"></script>
+</body>
+</html>
